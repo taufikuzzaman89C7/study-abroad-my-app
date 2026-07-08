@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Study Abroad Assistant</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Study Abroad" />
+<meta name="theme-color" content="#16233F" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEpklEQVR4nO3dQVLjMBRFUdHVG2ACC2AhbIZlsUFGbKEHrkqlaJ4jyZL13/c906YdEV3LCRD56eXtvQC/+bN6AIiLOCARByTigEQckIgDEnFAIg5IxAHp7/4/f75+nzMOrPLx9az+iZUDEnFAIg5IxAGJOCA9eLfyv50Xt4iv6e0nKwck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQek5p19Mqnc5uaymxldLo6ObXfv/8ulQrlKHKO2Yr4d5wqVJI9j3vbcV6gkbRyn7dq+PVDKRBLGsWQz/5SJZHsru/Y2D8luMpFn5QgyMZmWkCRxdJfxcBb7jvz5+p2gjwxxtM5f07Tdf3HTAyXowzuOptk6PlW3I1Q+rvslxvgFaX0ZH1/PY2eo6YBBXgx1cI2j/tci807c+oOb9mEZR81zPTWLjgdy7MMyjofOv8z7vrDY4RfHw1Nw1TxNele8kFkc+8/vaZeS7gF49eEUx8MyThvJvjR9OMWxI04Zm2jj6WMTh9EJ95DL9+IRh8sF5V6Ci4tHHDtilrGJPLYaBnHsnGTxn/2dEcZfPAziwCrR47BeNja+i4f3r+xH+XWSXOKbxzWOITO3f+IO/PDBx9dz8EXiV6EvK1M/dVJ/8KYv7hjJpCMfFzoO5eCp3P1noUce1PEiZRnHEUfmOPJZPkPcOGbMxPFjxhzVJHHjULrX5+GfpW5ld2Xxi6PP2LMz7Lk+1lXiQIegccQ/0eOP8LigcSh2l+0fvMZvFgfOlD+Oa/5wc4j8caAbcUAiDkjEAYk4IBEHpPxxTN2fY9KRg8gfB7qZxeH+cyev8QeNY/gWXgOPNuOYMa9QQeNABFeJ4won+nB+cSz/K73lf6d4mrhxxHyhEHNUk8SNY5IjMxF2FiexjGPJ54uWfJJqrdBxRNh8uPWLO0Yy6cjHuX6Qesg9CfY3uh84bY7LRvGNY6zIp+9CoS8rxXnnkxvf/Weix4GFDOKwXjx8l41iEce+yH1EHlsNjzgcN3x13Fj3B484ismzWcnle7GJY1+0xSPaePo4xeFycUlwQdk4xVEq+lh+u/I0ZRS7OErgu2WFvb9YN784apzfR5yL2kCWcVTeqvOcCat8ILtlo5jGUaqf69mbD9ff+3jSGKZyjaO0POPDE2k6oGkZxf1X9tvzXjlPxze6by3MN4uNdxyb1nsS3H/xvPc+7mWUHHGUA/esmPSKJEEZJU0cpfESM3sYORi/IP3V8tuVL3z04fKsHDdLlpBkWWwSxrE5LZGUWWzSxrHZ//DBkCMnljyOm1GVXKGJm6vEcXM/u7l/+H3c5eK4d9lZr5TtrSwGIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAat7ZZ/kusDgNKwck4oBEHJCIAxJxQHp6eXtfPQYExcoBiTggEQck4oBEHJCIAxJxQCIOSP8AZxaInPdcIhoAAAAASUVORK5CYII=" />
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEpklEQVR4nO3dQVLjMBRFUdHVG2ACC2AhbIZlsUFGbKEHrkqlaJ4jyZL13/c906YdEV3LCRD56eXtvQC/+bN6AIiLOCARByTigEQckIgDEnFAIg5IxAHp7/4/f75+nzMOrPLx9az+iZUDEnFAIg5IxAGJOCA9eLfyv50Xt4iv6e0nKwck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQek5p19Mqnc5uaymxldLo6ObXfv/8ulQrlKHKO2Yr4d5wqVJI9j3vbcV6gkbRyn7dq+PVDKRBLGsWQz/5SJZHsru/Y2D8luMpFn5QgyMZmWkCRxdJfxcBb7jvz5+p2gjwxxtM5f07Tdf3HTAyXowzuOptk6PlW3I1Q+rvslxvgFaX0ZH1/PY2eo6YBBXgx1cI2j/tci807c+oOb9mEZR81zPTWLjgdy7MMyjofOv8z7vrDY4RfHw1Nw1TxNele8kFkc+8/vaZeS7gF49eEUx8MyThvJvjR9OMWxI04Zm2jj6WMTh9EJ95DL9+IRh8sF5V6Ci4tHHDtilrGJPLYaBnHsnGTxn/2dEcZfPAziwCrR47BeNja+i4f3r+xH+XWSXOKbxzWOITO3f+IO/PDBx9dz8EXiV6EvK1M/dVJ/8KYv7hjJpCMfFzoO5eCp3P1noUce1PEiZRnHEUfmOPJZPkPcOGbMxPFjxhzVJHHjULrX5+GfpW5ld2Xxi6PP2LMz7Lk+1lXiQIegccQ/0eOP8LigcSh2l+0fvMZvFgfOlD+Oa/5wc4j8caAbcUAiDkjEAYk4IBEHpPxxTN2fY9KRg8gfB7qZxeH+cyev8QeNY/gWXgOPNuOYMa9QQeNABFeJ4won+nB+cSz/K73lf6d4mrhxxHyhEHNUk8SNY5IjMxF2FiexjGPJ54uWfJJqrdBxRNh8uPWLO0Yy6cjHuX6Qesg9CfY3uh84bY7LRvGNY6zIp+9CoS8rxXnnkxvf/Weix4GFDOKwXjx8l41iEce+yH1EHlsNjzgcN3x13Fj3B484ismzWcnle7GJY1+0xSPaePo4xeFycUlwQdk4xVEq+lh+u/I0ZRS7OErgu2WFvb9YN784apzfR5yL2kCWcVTeqvOcCat8ILtlo5jGUaqf69mbD9ff+3jSGKZyjaO0POPDE2k6oGkZxf1X9tvzXjlPxze6by3MN4uNdxyb1nsS3H/xvPc+7mWUHHGUA/esmPSKJEEZJU0cpfESM3sYORi/IP3V8tuVL3z04fKsHDdLlpBkWWwSxrE5LZGUWWzSxrHZ//DBkCMnljyOm1GVXKGJm6vEcXM/u7l/+H3c5eK4d9lZr5TtrSwGIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAat7ZZ/kusDgNKwck4oBEHJCIAxJxQHp6eXtfPQYExcoBiTggEQck4oBEHJCIAxJxQCIOSP8AZxaInPdcIhoAAAAASUVORK5CYII=" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #16233F;
+    color: #EDE9DD;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    padding-bottom: 40px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .header { padding: 28px 20px 20px; border-bottom: 1px solid #2A3A5C; display: flex; align-items: center; gap: 10px; }
+  .header svg { flex-shrink: 0; }
+  h1 { font-family: 'Source Serif 4', serif; font-weight: 700; font-size: 22px; }
+  .subtitle { margin: 6px 0 0 36px; font-size: 13px; color: #8891A8; }
+  .toolbar { padding: 16px 20px 8px; display: flex; gap: 10px; }
+  .search-box { flex: 1; display: flex; align-items: center; background: #1D2C4C; border-radius: 10px; padding: 10px 12px; border: 1px solid #2A3A5C; }
+  .search-box input { flex: 1; background: transparent; border: none; outline: none; color: #EDE9DD; margin-left: 8px; font-size: 14px; }
+  .search-box input::placeholder { color: #8891A8; }
+  .add-btn { display: flex; align-items: center; gap: 6px; background: #B23A2E; color: #FBFAF7; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 14px; }
+  .stage-summary { display: flex; gap: 8px; padding: 12px 20px 4px; overflow-x: auto; }
+  .stage-chip { flex-shrink: 0; border-radius: 8px; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .list { padding: 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .empty { text-align: center; color: #8891A8; font-size: 14px; padding: 40px 10px; border: 1px dashed #2A3A5C; border-radius: 12px; }
+  .card { background: #1D2C4C; border: 1px solid #2A3A5C; border-radius: 12px; overflow: hidden; }
+  .card.open { border-color: #B23A2E; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; padding: 14px; cursor: pointer; }
+  .name-row { display: flex; align-items: center; gap: 8px; }
+  .name-row .name { font-weight: 600; font-size: 15px; }
+  .stage-badge { font-size: 10px; font-family: 'IBM Plex Mono', monospace; border-radius: 20px; padding: 2px 8px; border: 1px solid; }
+  .meta-row { display: flex; gap: 12px; font-size: 12px; color: #8891A8; flex-wrap: wrap; margin-top: 4px; }
+  .card-body { padding: 0 14px 16px; border-top: 1px dashed #2A3A5C; }
+  .stage-picker { display: flex; gap: 6px; margin: 14px 0; flex-wrap: wrap; }
+  .stage-btn { font-size: 11px; padding: 5px 10px; border-radius: 8px; font-weight: 600; border: 1px solid #2A3A5C; background: transparent; color: #8891A8; }
+  .doc-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .doc-btn { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; font-size: 12.5px; text-align: left; border: 1px solid #B23A2E55; background: #B23A2E0D; color: #E8A0A0; width: 100%; }
+  .doc-btn.on { border-color: #6FBE8F; background: #6FBE8F1A; color: #6FBE8F; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #B23A2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .doc-btn.on .dot { border-color: #6FBE8F; }
+  .dot .inner { width: 8px; height: 8px; border-radius: 50%; background: #6FBE8F; display: none; }
+  .doc-btn.on .dot .inner { display: block; }
+  .notes { margin-top: 12px; font-size: 12px; color: #8891A8; line-height: 1.5; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .actions button { font-size: 12px; padding: 6px 12px; border-radius: 8px; border: 1px solid #2A3A5C; background: transparent; color: #EDE9DD; }
+  .actions .del { border-color: #B23A2E55; color: #E8A0A0; display: flex; align-items: center; gap: 4px; }
+  .modal-overlay { position: fixed; inset: 0; background: #0B1226CC; display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+  .modal-overlay.show { display: flex; }
+  .modal { background: #1D2C4C; width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px; max-height: 88vh; overflow-y: auto; border: 1px solid #2A3A5C; border-bottom: none; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .modal-head h2 { font-family: 'Source Serif 4', serif; font-size: 18px; }
+  .modal-head button { background: none; border: none; color: #8891A8; font-size: 20px; }
+  .field { margin-bottom: 12px; }
+  .field label { font-size: 12px; color: #8891A8; display: block; margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; background: #16233F; border: 1px solid #2A3A5C; border-radius: 8px; padding: 10px 12px; color: #EDE9DD; font-size: 14px; outline: none; font-family: inherit; }
+  .field textarea { resize: vertical; }
+  .save-btn { width: 100%; background: #B23A2E; color: #FBFAF7; border: none; border-radius: 10px; padding: 12px; font-weight: 600; font-size: 14px; margin-top: 4px; }
+  .error-msg { margin: 8px 20px; color: #E8A0A0; font-size: 13px; }
+  .success-msg { margin: 8px 20px; color: #6FBE8F; font-size: 13px; }
+  .io-row { display: flex; gap: 10px; padding: 0 20px 4px; }
+  .io-btn { flex: 1; background: #1D2C4C; border: 1px solid #2A3A5C; color: #EDE9DD; border-radius: 10px; padding: 9px 10px; font-size: 13px; font-weight: 500; }
+  .io-btn:active { border-color: #B23A2E; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B23A2E" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+  <h1>Study Abroad Assistant</h1>
+</div>
+<div class="subtitle">Client Ledger &amp; Document Register — ফোনে সেভ থাকে</div>
+
+<div class="toolbar">
+  <div class="search-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8891A8" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="searchInput" placeholder="নাম, দেশ বা বিশ্ববিদ্যালয় খুঁজুন" />
+  </div>
+  <button class="add-btn" onclick="openNew()">+ নতুন</button>
+</div>
+
+<div class="io-row">
+  <button class="io-btn" onclick="exportData()">⬇ এক্সপোর্ট</button>
+  <button class="io-btn" onclick="document.getElementById('importFile').click()">⬆ ইমপোর্ট</button>
+  <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)" />
+</div>
+
+<div id="errorMsg" class="error-msg" style="display:none;"></div>
+<div id="successMsg" class="success-msg" style="display:none;"></div>
+<div id="stageSummary" class="stage-summary"></div>
+<div id="list" class="list"></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeForm()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h2 id="modalTitle">নতুন শিক্ষার্থী</h2>
+      <button onclick="closeForm()">&times;</button>
+    </div>
+    <div class="field"><label>নাম *</label><input id="f_name" placeholder="যেমন: রহিম উদ্দিন"/></div>
+    <div class="field"><label>মোবাইল নম্বর</label><input id="f_mobile" placeholder="01XXXXXXXXX"/></div>
+    <div class="field"><label>পাসপোর্ট নম্বর</label><input id="f_passportNo" placeholder="AB1234567"/></div>
+    <div class="field"><label>কোন দেশে যাবে</label><input id="f_country" placeholder="Romania / Italy"/></div>
+    <div class="field"><label>বিশ্ববিদ্যালয়</label><input id="f_university" placeholder="যেমন: University of Bucharest"/></div>
+    <div class="field"><label>পর্যায়</label>
+      <select id="f_stage">
+        <option value="Admission">Admission</option>
+        <option value="Visa">Visa</option>
+        <option value="Interview">Interview</option>
+        <option value="Done">Done</option>
+      </select>
+    </div>
+    <div class="field"><label>নোটস</label><textarea id="f_notes" rows="3" placeholder="অতিরিক্ত তথ্য..."></textarea></div>
+    <button class="save-btn" onclick="saveClient()">সংরক্ষণ করুন</button>
+  </div>
+</div>
+
+<script>
+const DOCS = [
+  { key: "passport", label: "Passport (Copy)" },
+  { key: "photo", label: "Passport-size Photo" },
+  { key: "nid", label: "NID / Birth Certificate" },
+  { key: "ssc", label: "SSC Certificate & Transcript" },
+  { key: "hsc", label: "HSC Certificate & Transcript" },
+  { key: "bachelor", label: "Bachelor's Certificate & Transcript" },
+  { key: "transcript", label: "Academic Transcript (All)" },
+  { key: "admission", label: "Admission / Offer Letter" },
+  { key: "sop", label: "Motivation Letter / SOP" },
+  { key: "cv", label: "CV / Resume" },
+  { key: "recommendation", label: "Recommendation Letter (2-3)" },
+  { key: "language", label: "IELTS / TOEFL / Language Cert." },
+  { key: "researchproposal", label: "Research Proposal (PG/PhD)" },
+  { key: "bank", label: "Bank Statement / Financial Proof" },
+  { key: "sponsor", label: "Sponsor Affidavit" },
+  { key: "medical", label: "Medical Certificate" },
+  { key: "police", label: "Police Clearance (PCC)" },
+  { key: "insurance", label: "Health / Travel Insurance" },
+  { key: "visafee", label: "Visa Fee Payment" },
+  { key: "visaform", label: "Visa Application Form" },
+  { key: "scholarshipform", label: "Scholarship Application Form" },
+  { key: "noc", label: "NOC (No Objection Certificate)" },
+];
+const STAGES = ["Admission", "Visa", "Interview", "Done"];
+const STAGE_COLOR = { Admission: "#C9A227", Visa: "#B23A2E", Interview: "#8B6FD9", Done: "#2E6B4F" };
+const STORAGE_KEY = "study_abroad_clients_v1";
+
+let clients = [];
+let expandedId = null;
+let editingId = null;
+
+function loadClients() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    clients = raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    clients = [];
+    showError("সংরক্ষিত ডেটা পড়তে সমস্যা হয়েছে।");
+  }
+}
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+  } catch (e) {
+    showError("ফোনে সেভ করতে সমস্যা হয়েছে। স্টোরেজ পূর্ণ হতে পারে।");
+  }
+}
+
+function showError(msg) {
+  const el = document.getElementById("errorMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+  setTimeout(() => { el.style.display = "none"; }, 4000);
+}
+
+function showSuccess(msg) {
+  const el = document.getElementById("successMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+  setTimeout(() => { el.style.display = "none"; }, 4000);
+}
+
+function exportData() {
+  try {
+    const payload = {
+      app: "study-abroad-assistant",
+      exportedAt: new Date().toISOString(),
+      clients,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `study-abroad-backup-${dateStr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showSuccess(`ব্যাকআপ ফাইল ডাউনলোড হয়েছে (${clients.length} জন শিক্ষার্থী)।`);
+  } catch (e) {
+    showError("এক্সপোর্ট করতে সমস্যা হয়েছে।");
+  }
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const payload = JSON.parse(e.target.result);
+      const incoming = Array.isArray(payload) ? payload : payload.clients;
+      if (!Array.isArray(incoming)) {
+        showError("এটি সঠিক ব্যাকআপ ফাইল নয়।");
+        return;
+      }
+
+      const validIncoming = incoming.filter(c => c && typeof c === "object" && c.name).map(c => ({
+        id: c.id || uid(),
+        name: c.name || "",
+        mobile: c.mobile || "",
+        passportNo: c.passportNo || "",
+        country: c.country || "",
+        university: c.university || "",
+        stage: STAGES.includes(c.stage) ? c.stage : "Admission",
+        notes: c.notes || "",
+        docs: { ...emptyDocs(), ...(c.docs || {}) },
+      }));
+
+      if (validIncoming.length === 0) {
+        showError("ফাইলে কোনো বৈধ শিক্ষার্থীর তথ্য পাওয়া যায়নি।");
+        return;
+      }
+
+      const existingIds = new Set(clients.map(c => c.id));
+      let added = 0, updated = 0;
+      validIncoming.forEach(inc => {
+        if (existingIds.has(inc.id)) {
+          const idx = clients.findIndex(c => c.id === inc.id);
+          clients[idx] = inc;
+          updated++;
+        } else {
+          clients.unshift(inc);
+          added++;
+        }
+      });
+
+      persist();
+      render();
+      showSuccess(`ইমপোর্ট সম্পন্ন: ${added} জন নতুন যোগ, ${updated} জন হালনাগাদ হয়েছে।`);
+    } catch (err) {
+      showError("ফাইল পড়তে সমস্যা হয়েছে। এটি সঠিক JSON ব্যাকআপ ফাইল কিনা দেখুন।");
+    } finally {
+      event.target.value = "";
+    }
+  };
+  reader.readAsText(file);
+}
+
+function uid() {
+  return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function emptyDocs() {
+  const d = {};
+  DOCS.forEach(x => d[x.key] = false);
+  return d;
+}
+
+function docProgress(c) {
+  const done = DOCS.filter(d => c.docs[d.key]).length;
+  return { done, total: DOCS.length };
+}
+
+function render() {
+  renderStageSummary();
+  renderList();
+}
+
+function renderStageSummary() {
+  const el = document.getElementById("stageSummary");
+  if (clients.length === 0) { el.innerHTML = ""; return; }
+  el.innerHTML = STAGES.map(s => {
+    const count = clients.filter(c => c.stage === s).length;
+    const color = STAGE_COLOR[s];
+    return `<div class="stage-chip" style="border:1px solid ${color}55; background:${color}1A;">
+      <span style="color:${color}; font-weight:600;">${count}</span> ${s}
+    </div>`;
+  }).join("");
+}
+
+function renderList() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = clients.filter(c => {
+    if (!query) return true;
+    return (c.name || "").toLowerCase().includes(query) ||
+           (c.country || "").toLowerCase().includes(query) ||
+           (c.university || "").toLowerCase().includes(query) ||
+           (c.mobile || "").toLowerCase().includes(query);
+  });
+
+  const list = document.getElementById("list");
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty">${clients.length === 0 ? 'এখনো কোনো শিক্ষার্থী যোগ করা হয়নি। "+ নতুন" চেপে শুরু করুন।' : 'কোনো ফলাফল পাওয়া যায়নি।'}</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(c => {
+    const { done, total } = docProgress(c);
+    const isOpen = expandedId === c.id;
+    const stageColor = STAGE_COLOR[c.stage];
+
+    let metaParts = [];
+    if (c.country) metaParts.push(`📍 ${c.country}`);
+    if (c.mobile) metaParts.push(`📞 ${c.mobile}`);
+    metaParts.push(`<span style="font-family:'IBM Plex Mono',monospace; color:${done===total?'#6FBE8F':'#C9A227'};">${done}/${total} docs</span>`);
+
+    let body = "";
+    if (isOpen) {
+      const extraMeta = [];
+      if (c.university) extraMeta.push(`🎓 ${c.university}`);
+      if (c.passportNo) extraMeta.push(`<span style="font-family:'IBM Plex Mono',monospace;">Passport: ${c.passportNo}</span>`);
+
+      const stageButtons = STAGES.map(s => {
+        const active = c.stage === s;
+        const col = STAGE_COLOR[s];
+        return `<button class="stage-btn" style="${active ? `border-color:${col}; background:${col}22; color:${col};` : ''}" onclick="setStage('${c.id}','${s}')">${s}</button>`;
+      }).join("");
+
+      const docButtons = DOCS.map(d => {
+        const on = c.docs[d.key];
+        return `<button class="doc-btn ${on ? 'on' : ''}" onclick="toggleDoc('${c.id}','${d.key}')">
+          <span class="dot"><span class="inner"></span></span>${d.label}
+        </button>`;
+      }).join("");
+
+      body = `<div class="card-body">
+        <div class="meta-row" style="margin:12px 0;">${extraMeta.join(" &nbsp; ")}</div>
+        <div class="stage-picker">${stageButtons}</div>
+        <div class="doc-grid">${docButtons}</div>
+        ${c.notes ? `<div class="notes">${escapeHtml(c.notes)}</div>` : ""}
+        <div class="actions">
+          <button onclick="editClient('${c.id}')">সম্পাদনা</button>
+          <button class="del" onclick="deleteClient('${c.id}')">🗑 মুছুন</button>
+        </div>
+      </div>`;
+    }
+
+    return `<div class="card ${isOpen ? 'open' : ''}">
+      <div class="card-head" onclick="toggleExpand('${c.id}')">
+        <div>
+          <div class="name-row">
+            <span class="name">${escapeHtml(c.name)}</span>
+            <span class="stage-badge" style="color:${stageColor}; border-color:${stageColor};">${c.stage.toUpperCase()}</span>
+          </div>
+          <div class="meta-row">${metaParts.join(" &nbsp; ")}</div>
+        </div>
+        <span style="color:#8891A8;">${isOpen ? '▾' : '▸'}</span>
+      </div>
+      ${body}
+    </div>`;
+  }).join("");
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str || "";
+  return div.innerHTML;
+}
+
+function toggleExpand(id) {
+  expandedId = expandedId === id ? null : id;
+  render();
+}
+
+function toggleDoc(id, key) {
+  const c = clients.find(x => x.id === id);
+  if (c) { c.docs[key] = !c.docs[key]; persist(); render(); }
+}
+
+function setStage(id, stage) {
+  const c = clients.find(x => x.id === id);
+  if (c) { c.stage = stage; persist(); render(); }
+}
+
+function deleteClient(id) {
+  clients = clients.filter(c => c.id !== id);
+  expandedId = null;
+  persist();
+  render();
+}
+
+function openNew() {
+  editingId = null;
+  document.getElementById("modalTitle").textContent = "নতুন শিক্ষার্থী";
+  ["name","mobile","passportNo","country","university","notes"].forEach(k => document.getElementById("f_"+k).value = "");
+  document.getElementById("f_stage").value = "Admission";
+  document.getElementById("modalOverlay").classList.add("show");
+}
+
+function editClient(id) {
+  const c = clients.find(x => x.id === id);
+  if (!c) return;
+  editingId = id;
+  document.getElementById("modalTitle").textContent = "শিক্ষার্থী সম্পাদনা";
+  document.getElementById("f_name").value = c.name || "";
+  document.getElementById("f_mobile").value = c.mobile || "";
+  document.getElementById("f_passportNo").value = c.passportNo || "";
+  document.getElementById("f_country").value = c.country || "";
+  document.getElementById("f_university").value = c.university || "";
+  document.getElementById("f_stage").value = c.stage || "Admission";
+  document.getElementById("f_notes").value = c.notes || "";
+  document.getElementById("modalOverlay").classList.add("show");
+}
+
+function closeForm() {
+  document.getElementById("modalOverlay").classList.remove("show");
+}
+
+function saveClient() {
+  const name = document.getElementById("f_name").value.trim();
+  if (!name) { showError("নাম আবশ্যক।"); return; }
+
+  const data = {
+    name,
+    mobile: document.getElementById("f_mobile").value.trim(),
+    passportNo: document.getElementById("f_passportNo").value.trim(),
+    country: document.getElementById("f_country").value.trim(),
+    university: document.getElementById("f_university").value.trim(),
+    stage: document.getElementById("f_stage").value,
+    notes: document.getElementById("f_notes").value.trim(),
+  };
+
+  if (editingId) {
+    const c = clients.find(x => x.id === editingId);
+    Object.assign(c, data);
+  } else {
+    clients.unshift({ id: uid(), docs: emptyDocs(), ...data });
+  }
+
+  persist();
+  closeForm();
+  render();
+}
+
+document.getElementById("searchInput").addEventListener("input", renderList);
+
+loadClients();
+render();
+</script>
+</body>
+</html>
